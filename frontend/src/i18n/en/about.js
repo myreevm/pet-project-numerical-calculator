@@ -1,0 +1,21 @@
+export default{
+    numericalMethodsCalculator :'Numerical Methods Calculator',
+    description1: 'An educational web service for numerical solution of mathematical problems',
+    aboutProject: 'About project',
+    description2: 'This project is designed for the numerical solution of mathematical analysis problems, ordinary differential equations, and equations of mathematical physics. The primary focus is on clarity, correctness of numerical schemes, and ease of use.',
+    whoIsThisSiteFor: 'Who is this site for',
+    forStudents: '🎓 Students of technical and physical-mathematical fields',
+    forTeachers: '👨‍🏫 Teachers and academic supervisors',
+    forResearchers: '💻 Researchers and engineers',
+    capabilitiesRealized: 'Capabilities realized',
+    numericalDifferentiationAndIntegration: 'Numerical differentiation and integration',
+    solutionOfFirstAndSecondOrderODE: 'Solution of first and second order ODEs',
+    parabolicEllipticAndHyperbolicEquations: 'Parabolic, elliptic and hyperbolic equations',
+    problemsWithFractionalDerivatives: 'Problems with fractional derivatives',
+    inverseProblemsOfMathematicalPhysics: 'Inverse problems of mathematical physics',
+    appliedMathematicalModels: 'Applied mathematical models',
+    technologiesUsed: 'Technologies used',
+    projectGoal: 'Project goal',
+    goalDescription: 'The project was developed for educational and research purposes and can be used as a tool for studying numerical methods and verifying computational experiments.',
+
+}

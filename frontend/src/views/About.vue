@@ -3,68 +3,64 @@
     <!-- Header -->
     <div class="mb-10 text-center">
       <h1 class="text-3xl md:text-4xl font-bold mb-4">
-        Numerical Methods Calculator
+        {{ $t('about.numericalMethodsCalculator') }}
       </h1>
       <p class="text-gray-800 dark:text-gray-200 text-lg">
-        Образовательный веб-сервис для численного решения математических задач
+        {{ $t('about.description1') }}
       </p>
     </div>
 
     <!-- About project -->
     <section class="mb-10">
-      <h2 class="section-title">О проекте</h2>
+      <h2 class="section-title">{{ $t('about.aboutProject') }}</h2>
       <p class="text-gray-800 dark:text-gray-200">
-        Данный проект предназначен для численного решения задач математического анализа,
-        обыкновенных дифференциальных уравнений и уравнений математической физики.
-        Основной акцент сделан на наглядность, корректность численных схем и удобство
-        использования.
+        {{ $t('about.description2') }}
       </p>
     </section>
 
     <!-- Audience -->
     <section class="mb-10">
-      <h2 class="section-title">Для кого этот сайт</h2>
+      <h2 class="section-title">{{ $t('about.whoIsThisSiteFor') }}</h2>
       <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <li class="card bg-gray-200 dark:bg-gray-800">🎓 Студенты технических и физико-математических направлений</li>
-        <li class="card bg-gray-200 dark:bg-gray-800">👨‍🏫 Преподаватели и научные руководители</li>
-        <li class="card bg-gray-200 dark:bg-gray-800">🧑‍💻 Исследователи и инженеры</li>
+        <li class="card bg-gray-200 dark:bg-gray-800">{{ $t('about.forStudents') }}</li>
+        <li class="card bg-gray-200 dark:bg-gray-800">{{ $t('about.forTeachers') }}</li>
+        <li class="card bg-gray-200 dark:bg-gray-800">{{ $t('about.forResearchers') }}</li>
       </ul>
     </section>
 
     <!-- Features -->
     <section class="mb-10">
-      <h2 class="section-title">Реализованные возможности</h2>
+      <h2 class="section-title">{{ $t('about.capabilitiesRealized') }}</h2>
       <ul class="list-disc list-inside text-gray-800 dark:text-gray-200 space-y-2">
-        <li>Численное дифференцирование и интегрирование</li>
-        <li>Решение ОДУ первого и второго порядка</li>
-        <li>Параболические, эллиптические и гиперболические уравнения</li>
-        <li>Задачи с дробными производными</li>
-        <li>Обратные задачи математической физики</li>
-        <li>Прикладные математические модели</li>
+        <li>{{ $t('about.numericalDifferentiationAndIntegration') }}</li>
+        <li>{{ $t('about.solutionOfFirstAndSecondOrderODE') }}</li>
+        <li>{{ $t('about.parabolicEllipticAndHyperbolicEquations') }}</li>
+        <li>{{ $t('about.problemsWithFractionalDerivatives') }}</li>
+        <li>{{ $t('about.inverseProblemsOfMathematicalPhysics') }}</li>
+        <li>{{ $t('about.appliedMathematicalModels') }}</li>
       </ul>
     </section>
 
     <!-- Technologies -->
     <section class="mb-10">
-      <h2 class="section-title">Используемые технологии</h2>
+      <h2 class="section-title">{{ $t('about.technologiesUsed') }}</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="card bg-gray-200 dark:bg-gray-800">
           <h3 class="font-semibold mb-2">Frontend</h3>
           <p>Vue 3, Vite, Tailwind CSS</p>
         </div>
         <div class="card bg-gray-200 dark:bg-gray-800">
-          <h3 class="font-semibold mb-2">Численные методы</h3>
-          <p>Разностные схемы, итерационные методы, методы аппроксимации</p>
+          <h3 class="font-semibold mb-2">Backend</h3>
+          <p>FastAPI</p>
         </div>
       </div>
     </section>
 
     <!-- Goal -->
     <section class="mb-10">
-      <h2 class="section-title">Цель проекта</h2>
+      <h2 class="section-title">{{ $t('about.projectGoal') }}</h2>
       <p class="text-gray-800 dark:text-gray-200">
-        Проект разработан в учебных и исследовательских целях и может использоваться
-        как инструмент для изучения численных методов и проверки вычислительных экспериментов.
+        {{ $t('about.goalDescription') }}
       </p>
     </section>
 

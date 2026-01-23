@@ -1,4 +1,5 @@
 import menu from './menu'
+import about from './about'
 import derivative from './derivative'
 import definiteIntegral from './definiteIntegral'
 import parabolic1d from './parabolic1D.js'
@@ -17,6 +18,7 @@ import nonlinearEquation from './nonlinearEquation'
 
 export default {
     menu,
+    about,
     derivative,
     definiteIntegral,
     parabolic1d,
