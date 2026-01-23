@@ -140,6 +140,7 @@
 import {ref, computed, onMounted, onUpdated, nextTick, watch, provide} from "vue";
 import { useI18n } from 'vue-i18n'
 import axios from "axios";
+import {baseUrl} from "../config.js";
 
 const { locale } = useI18n()
 const language = ref(locale.value)
@@ -188,7 +189,7 @@ async function solve() {
   loading.value = true;
 
   try {
-    const res = await axios.post("http://127.0.0.1:5000/api/derivative/solve", params.value);
+    const res = await axios.post(`${baseUrl}/api/derivative/solve`, params.value);
     result.value = res.data.result;  // res.data = { result: число }
     x.value = params.value.x;
   } catch (err) {

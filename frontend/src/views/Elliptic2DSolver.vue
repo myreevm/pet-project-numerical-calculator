@@ -287,6 +287,7 @@
 import {ref, computed, onMounted, onUpdated, watch} from "vue";
 import axios from "axios";
 import {useI18n} from "vue-i18n";
+import {baseUrl} from "../config.js";
 
 const { locale } = useI18n()
 const language = ref(locale.value)
@@ -344,7 +345,7 @@ async function solve() {
   loading.value = true;
 
   try {
-    const res = await axios.post("http://127.0.0.1:5000/api/elliptic2d/solve", params.value);
+    const res = await axios.post(`${baseUrl}/api/elliptic2d/solve`, params.value);
     result.value = res.data;
   } catch (err) {
     error.value = err.response?.data?.detail || err.message;
