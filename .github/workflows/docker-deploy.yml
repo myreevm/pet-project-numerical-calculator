@@ -1,0 +1,125 @@
+# .github/workflows/deploy.yml
+name: Deploy Numerical calculator Full stack
+
+on:
+  push:
+    branches: [ "main" ]
+
+env:
+  SERVER_HOST: ${{ secrets.SERVER_HOST }}
+  SERVER_USER: ${{ secrets.SERVER_USER }}
+  SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+
+jobs:
+  build-backend:
+    runs-on: ubuntu-latest
+    permissions:
+        packages: write
+        contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v4
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/numerical-backend
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  deploy-backend:
+    runs-on: ubuntu-latest
+    needs: build-backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Setup SSH key
+        uses: webfactory/ssh-agent@v0.8.0
+        with:
+          ssh-private-key: ${{ env.SERVER_SSH_KEY }}
+      
+      - name: Copy backend to server
+        uses: appleboy/scp-action@v0.1.6
+        with:
+          host: ${{ env.SERVER_HOST }}
+          username: ${{ env.SERVER_USER }}
+          key: ${{ env.SERVER_SSH_KEY }}
+          port: 22
+          source: "docker-compose.yaml"
+          target: "~/numerical_calc/"
+      
+      - name: Deploy backend with Docker Compose
+        run: |
+          ssh -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_HOST "GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }} bash -s" << 'EOF'
+
+            echo $GITHUB_TOKEN | sudo docker login ghcr.io -u $USER --password-stdin
+            
+            cd ~/numerical_calc
+
+            echo "Pulling latest backend image"
+            sudo docker compose pull backend
+
+            echo "Rebuilding backend WITHOUT cache"
+            sudo docker compose up -d
+
+            echo "Containers status:"
+            sudo docker compose ps
+
+            echo "Backend logs:"
+            sudo docker compose logs backend -n 20
+          EOF
+
+
+
+  build-and-deploy-frontend:
+    runs-on: ubuntu-latest
+    #needs: deploy-backend
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+          
+      - name: Clean local dist folder
+        working-directory: ./frontend
+        run: rm -rf dist-browser || true
+
+      - name: Install frontend dependencies (Bun)
+        working-directory: ./frontend
+        run: bun install
+
+      - name: Build Vue.js app (Bun)
+        working-directory: ./frontend
+        run: bun run build
+
+      - name: Ensure write access to target
+        uses: appleboy/ssh-action@v0.1.6
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: 22
+          script: |
+            sudo mkdir -p /var/www/vue-numerical
+            sudo chown -R $USER:$USER /var/www/vue-numerical
+            sudo chmod -R 755 /var/www/vue-numerical
