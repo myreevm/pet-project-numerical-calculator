@@ -1,2 +1,57 @@
-venv
-.venv
+# ========================
+# Python / FastAPI backend
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.log
+*.sqlite3
+*.db
+.env
+.env.*
+!example.env  # <- если хочешь оставить шаблон env-файла в репо
+venv/
+.venv/
+uploads/
+static/
+test/
+pytest_cache/
+.pytest_cache/
+migrations/__pycache__/
+alembic/__pycache__/
+
+# ========================
+# IDE / Editors
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+
+# ========================
+# OS generated files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Docker
+# ========================
+*.pid
+*.pid.lock
+*.tar
+*.log
+.docker/
+docker-compose.override.yml
+
+# ========================
+# Cache / temp
+# ========================
+cache/
+tmp/
+*.tmp
+*.temp
+*.log
