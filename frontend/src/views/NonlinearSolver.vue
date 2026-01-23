@@ -1,57 +1,28 @@
 <template>
-  <div :class="[
-    'min-h-screen transition-colors duration-300',
-    darkMode
-      ? 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900'
-      : 'bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50'
-  ]">
     <div class="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
       <!-- Header with Theme Toggle -->
       <div class="flex justify-between items-center mb-8">
         <div class="flex items-center gap-3">
-          <svg class="w-8 h-8" :class="darkMode ? 'text-blue-400' : 'text-blue-600'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-8 h-8 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
           </svg>
-          <h1 :class="[
-            'text-2xl md:text-3xl font-bold',
-            darkMode ? 'text-white' : 'text-gray-800'
-          ]">
+          <h1 class="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white">
             {{ $t('nonlinearEquation.solutionOfNonlinearEquation') }}
           </h1>
         </div>
-        <button
-            @click="toggleTheme"
-            :class="[
-            'p-3 rounded-full transition-all duration-300',
-            darkMode
-              ? 'bg-gray-700 hover:bg-gray-600 text-yellow-400'
-              : 'bg-white hover:bg-gray-100 text-gray-700 shadow-md'
-          ]"
-            aria-label="Toggle theme"
-        >
-          <svg v-if="darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
       </div>
 
       <!-- Main Card -->
-      <div :class="[
-        'rounded-3xl shadow-2xl p-6 md:p-8 transition-colors duration-300',
-        darkMode ? 'bg-gray-800/50 backdrop-blur-sm' : 'bg-white/80 backdrop-blur-sm'
-      ]">
+      <div class="
+        rounded-3xl shadow-2xl p-6 md:p-8 transition-colors duration-300
+        bg-white/80 dark:bg-gray-800/50 backdrop-blur-sm
+      ">
         <!-- Form -->
         <form @submit.prevent="solve" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- L parameter -->
             <div class="space-y-2">
-              <label :class="[
-                'block text-sm font-semibold',
-                darkMode ? 'text-gray-300' : 'text-gray-700'
-              ]">
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 {{ $t('nonlinearEquation.accuracy') }}
               </label>
               <input
@@ -59,39 +30,42 @@
                   type="number"
                   step="any"
                   min="0"
-                  :class="inputClasses"
+                  class="w-full px-4 py-3 rounded-2xl transition-all duration-300
+                        bg-white text-gray-900 border border-gray-300
+                        focus:outline-none focus:ring-2 focus:ring-blue-500
+                        dark:bg-gray-800 dark:text-white dark:border-gray-600"
               />
             </div>
 
             <!-- M parameter -->
             <div class="space-y-2">
-              <label :class="[
-                'block text-sm font-semibold',
-                darkMode ? 'text-gray-300' : 'text-gray-700'
-              ]">
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 {{ $t('nonlinearEquation.initialApproximation') }}
               </label>
               <input
                   v-model.number="params.init_cond"
                   type="number"
                   step="1.0"
-                  :class="inputClasses"
+                  class="w-full px-4 py-3 rounded-2xl transition-all duration-300
+                        bg-white text-gray-900 border border-gray-300
+                        focus:outline-none focus:ring-2 focus:ring-blue-500
+                        dark:bg-gray-800 dark:text-white dark:border-gray-600"
               />
             </div>
 
           <!-- f_expr -->
           <div class="space-y-2">
-            <label :class="[
-              'block text-sm font-semibold',
-              darkMode ? 'text-gray-300' : 'text-gray-700'
-            ]">
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
               {{ $t('nonlinearEquation.function') }}
             </label>
             <input
                 v-model="params.f_expr"
                 type="text"
                 placeholder="sin(pi*x)"
-                :class="[inputClasses, 'font-mono text-sm']"
+                class="w-full px-4 py-3 rounded-2xl transition-all duration-300
+                        bg-white text-gray-900 border border-gray-300
+                        focus:outline-none focus:ring-2 focus:ring-blue-500
+                        dark:bg-gray-800 dark:text-white dark:border-gray-600"
             />
           </div>
           </div>
@@ -125,24 +99,15 @@
 
         <!-- Results -->
         <div v-if="result && !loading" class="mt-8 space-y-6 animate-fade-in">
-          <div :class="[
-            'p-6 rounded-2xl',
-            darkMode ? 'bg-gray-700/50' : 'bg-gradient-to-br from-green-50 to-emerald-50'
-          ]">
-            <h2 :class="[
-              'text-xl font-bold mb-4 flex items-center gap-2',
-              darkMode ? 'text-green-400' : 'text-green-700'
-            ]">
+          <div class="p-6 rounded-2xl bg-gradient-to-br dark:bg-gray-700/50 from-green-50 to-emerald-50">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-green-700 dark:text-green-400">
               <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
               {{ $t('nonlinearEquation.resultsOfTheSolution') }}
             </h2>
 
-            <div :class="[
-              'text-sm p-4 rounded-xl overflow-x-auto font-mono',
-              darkMode ? 'bg-gray-800 text-gray-300' : 'bg-white text-gray-700'
-            ]">
+            <div class="text-sm p-4 rounded-xl overflow-x-auto font-mono bg-white text-gray-700 dark:bg-gray-800 dark:text-gray-300">
               <p class="mb-2">
-                <strong :class="darkMode ? 'text-blue-400' : 'hover:text-black'">x = </strong>
+                <strong class="text-blue-600 dark:text-blue-400">x = </strong>
                 {{ formatResult(result.result) }}
               </p>
             </div>
@@ -165,14 +130,16 @@
       </div>
 
     </div>
-  </div>
 </template>
 
 <script setup>
-import {ref, computed, onMounted, onUpdated} from "vue";
+import {ref, computed, onMounted, onUpdated, watch} from "vue";
 import axios from "axios";
+import {useI18n} from "vue-i18n";
 
-const darkMode = ref(false);
+const { locale } = useI18n()
+const language = ref(locale.value)
+const isDark = ref(false)
 
 const params = ref({
   eps: 0.01,
@@ -184,30 +151,26 @@ const result = ref(null);
 const error = ref("");
 const loading = ref(false);
 
-// Load theme from localStorage on mount
-onMounted(() => {
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme) {
-    darkMode.value = savedTheme === 'dark';
-  } else {
-    // Check system preference
-    darkMode.value = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-});
 
-// Toggle theme and save to localStorage
-function toggleTheme() {
-  darkMode.value = !darkMode.value;
-  localStorage.setItem('theme', darkMode.value ? 'dark' : 'light');
+const setThemeClass = (dark) => {
+  document.documentElement.classList.toggle('dark', dark)
 }
 
-// Dynamic input classes
-const inputClasses = computed(() => [
-  'w-full px-4 py-3 rounded-2xl transition-all duration-300 focus:outline-none focus:ring-2',
-  darkMode.value
-      ? 'bg-gray-700 text-white border border-gray-600 focus:ring-blue-500 focus:border-transparent'
-      : 'bg-gray-50 text-gray-900 border border-gray-200 focus:ring-blue-500 focus:bg-white shadow-sm hover:shadow-md'
-]);
+onMounted(() => {
+  const savedTheme = localStorage.getItem('theme')
+  isDark.value = savedTheme === 'dark'
+  setThemeClass(isDark.value)
+})
+
+watch(isDark, (val) => {
+  localStorage.setItem('theme', val ? 'dark' : 'light')
+  setThemeClass(val)
+})
+
+watch(language, (lang) => {
+  locale.value = lang
+  localStorage.setItem('lang', lang)
+})
 
 // Format array for display
 const formatArray = (arr) => {

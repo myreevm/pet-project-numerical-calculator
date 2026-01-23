@@ -1,8 +1,8 @@
 <template>
   <div class="grid md:grid-cols-3 gap-8">
     <!-- === Производные === -->
-    <div class="shadow-lg rounded-2xl p-6 text-center transition-colors duration-300" :class="isDark ? 'bg-gray-800' : 'bg-white'">
-      <h2 class="text-xl font-bold mb-4" :class="isDark ? 'text-gray-100' : 'text-gray-900'">{{ $t('index.derivatives') }}</h2>
+    <div class="shadow-lg rounded-2xl p-6 text-center bg-white dark:bg-gray-800 transition-colors duration-300">
+      <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">{{ $t('index.derivatives') }}</h2>
       <RouterLink
           to="/derivative-solver"
           class="block bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition"
@@ -12,8 +12,8 @@
     </div>
 
     <!-- === Интегралы === -->
-    <div class="shadow-lg rounded-2xl p-6 text-center transition-colors duration-300" :class="isDark ? 'bg-gray-800' : 'bg-white'">
-      <h2 class="text-xl font-bold mb-4" :class="isDark ? 'text-gray-100' : 'text-gray-900'">{{ $t('index.integrals') }}</h2>
+    <div class="shadow-lg rounded-2xl p-6 text-center bg-white dark:bg-gray-800 transition-colors duration-300">
+      <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">{{ $t('index.integrals') }}</h2>
       <RouterLink
           to="/integral-solver"
           class="block bg-indigo-500 text-white py-2 mb-2 rounded-lg hover:bg-indigo-600 transition"
@@ -29,8 +29,8 @@
     </div>
 
     <!-- === Параболические уравнения === -->
-    <div class="shadow-lg rounded-2xl p-6 text-center transition-colors duration-300" :class="isDark ? 'bg-gray-800' : 'bg-white'">
-      <h2 class="text-xl font-bold mb-4" :class="isDark ? 'text-gray-100' : 'text-gray-900'">{{ $t('index.parabolicEquations')}}</h2>
+    <div class="shadow-lg rounded-2xl p-6 text-center bg-white dark:bg-gray-800 transition-colors duration-300">
+      <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">{{ $t('index.parabolicEquations')}}</h2>
       <RouterLink
           to="/parabolic-1d"
           class="block bg-indigo-500 text-white py-2 mb-2 rounded-lg hover:bg-indigo-600 transition"
@@ -58,8 +58,8 @@
     </div>
 
     <!-- === Гиперболические === -->
-    <div class="shadow-lg rounded-2xl p-6 text-center md:col-span-3 lg:col-span-1 transition-colors duration-300" :class="isDark ? 'bg-gray-800' : 'bg-white'">
-      <h2 class="text-xl font-bold mb-4" :class="isDark ? 'text-gray-100' : 'text-gray-900'">{{ $t('index.hyperbolicEquations') }}</h2>
+    <div class="shadow-lg rounded-2xl p-6 text-center md:col-span-3 lg:col-span-1 bg-white dark:bg-gray-800 transition-colors duration-300">
+      <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">{{ $t('index.hyperbolicEquations') }}</h2>
       <RouterLink
           to="/hyperbolic-1d"
           class="block bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition"
@@ -69,8 +69,8 @@
     </div>
 
     <!-- Эллиптические уравнения -->
-    <div class="shadow-lg rounded-2xl p-6 text-center md:col-span-3 lg:col-span-1 transition-colors duration-300" :class="isDark ? 'bg-gray-800' : 'bg-white'">
-      <h2 class="text-xl font-bold mb-4" :class="isDark ? 'text-gray-100' : 'text-gray-900'">{{ $t('index.ellipticEquations') }}</h2>
+    <div class="shadow-lg rounded-2xl p-6 text-center md:col-span-3 lg:col-span-1 bg-white dark:bg-gray-800 transition-colors duration-300">
+      <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">{{ $t('index.ellipticEquations') }}</h2>
       <RouterLink
           to="/elliptic-1d"
           class="block bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition mt-2"
@@ -92,8 +92,8 @@
     </div>
 
     <!-- дифференциальные уравнения -->
-    <div class="shadow-lg rounded-2xl p-6 text-center md:col-span-3 lg:col-span-1 transition-colors duration-300" :class="isDark ? 'bg-gray-800' : 'bg-white'">
-      <h2 class="text-xl font-bold mb-4" :class="isDark ? 'text-gray-100' : 'text-gray-900'">{{ $t('index.ordinaryDifferentialEquations') }}</h2>
+    <div class="shadow-lg rounded-2xl p-6 text-center md:col-span-3 lg:col-span-1 bg-white dark:bg-gray-800 transition-colors duration-300">
+      <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">{{ $t('index.ordinaryDifferentialEquations') }}</h2>
       <RouterLink
           to="/odefirstorder-solver"
           class="block bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition mt-2"
@@ -109,8 +109,8 @@
     </div>
 
     <!-- другие уравнения -->
-    <div class="shadow-lg rounded-2xl p-6 text-center md:col-span-3 lg:col-span-1 transition-colors duration-300" :class="isDark ? 'bg-gray-800' : 'bg-white'">
-      <h2 class="text-xl font-bold mb-4" :class="isDark ? 'text-gray-100' : 'text-gray-900'">{{ $t('index.otherEquations') }}</h2>
+    <div class="shadow-lg rounded-2xl p-6 text-center md:col-span-3 lg:col-span-1 bg-white dark:bg-gray-800 transition-colors duration-300">
+      <h2 class="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">{{ $t('index.otherEquations') }}</h2>
       <RouterLink
           to="/wastewater-solver"
           class="block bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 transition mt-2"

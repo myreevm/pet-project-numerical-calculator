@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Index from '../views/Index.vue'
 import About from '../views/About.vue'
+import Contacts from '../views/Contacts.vue'
 import derivativeSolver from "../views/DerivativeSolver.vue";
 import integralSolver from "../views/IntegralSolver.vue";
 import parabolic1DSolver from "../views/Parabolic1DSolver.vue";
@@ -29,6 +30,11 @@ const router = createRouter({
           path: '/about',
           name: 'About',
           component: About
+      },
+      {
+          path: '/contacts',
+          name: 'Contacts',
+          component: Contacts
       },
       {
           path: '/derivative-solver',
