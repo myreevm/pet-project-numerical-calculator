@@ -35,11 +35,10 @@
 
     <!-- Feedback -->
     <section class="mb-12">
-      <h2 class="section-title text-center mb-6">Обратная связь</h2>
-      <div class="card max-w-2xl mx-auto">
+      <h2 class="section-title text-center mb-6">{{ $t('contacts.feedback') }}</h2>
+      <div class="card bg-gray-200 dark:bg-gray-800 max-w-2xl mx-auto">
         <p class="section-text">
-          Если у вас есть предложения по улучшению проекта, замечания по реализации
-          численных методов или идеи для новых разделов — буду рад обратной связи.
+          {{ $t('contacts.feedbackDescription') }}
         </p>
       </div>
     </section>

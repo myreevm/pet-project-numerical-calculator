@@ -13,4 +13,6 @@ export default{
     solveTheEquation: 'Solve the equation',
     error: 'Error',
     resultsOfTheSolution: 'Results of the solution',
+    numberOfIterations: 'Number of iterations',
+    solutionTime: 'Solution time',
 }

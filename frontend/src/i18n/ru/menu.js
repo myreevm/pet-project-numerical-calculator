@@ -2,5 +2,7 @@ export default {
     title: "Калькулятор численных методов",
     home: 'Главная',
     about: 'О сайте',
-    contacts: 'Контакты'
+    contacts: 'Контакты',
+    darkTheme: 'Темная тема',
+    lightTheme: 'Светлая тема',
 }

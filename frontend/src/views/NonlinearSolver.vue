@@ -99,7 +99,7 @@
 
         <!-- Results -->
         <div v-if="result && !loading" class="mt-8 space-y-6 animate-fade-in">
-          <div class="p-6 rounded-2xl bg-gradient-to-br dark:bg-gray-700/50 from-green-50 to-emerald-50">
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-green-100 to-emerald-200 dark:from-emerald-900 dark:to-emerald-700">
             <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-green-700 dark:text-green-400">
               <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
               {{ $t('nonlinearEquation.resultsOfTheSolution') }}
@@ -112,15 +112,16 @@
               </p>
             </div>
 
-            <div :class="[
-              'text-sm p-4 rounded-xl overflow-x-auto font-mono',
-              darkMode ? 'bg-gray-800 text-gray-300' : 'bg-white text-gray-700'
-            ]">
+            <div class="
+              text-sm p-4 rounded-xl overflow-x-auto font-mono
+              bg-white
+              dark:bg-gray-800
+            ">
               <p class="mb-2">
-                <strong :class="darkMode ? 'text-blue-400' : 'hover:text-black'">Number of iterations = </strong>
+                <strong class="hover:text-blue-600 dark:text-blue-400">{{ $t('nonlinearEquation.numberOfIterations') }} = </strong>
                 {{ formatResult(result.iter) }}
                 <br>
-                <strong :class="darkMode ? 'text-blue-400' : 'hover:text-black'">Solution time = </strong>
+                <strong class="hover:text-blue-600 dark:text-blue-400">{{ $t('nonlinearEquation.solutionTime') }} = </strong>
                 {{ formatResult(result.end_time) }}
               </p>
             </div>

@@ -2,8 +2,19 @@
   <div class="min-h-screen flex flex-col bg-gray-100 dark:bg-gray-900 transition-colors duration-300">
     <!-- === Header === -->
     <header class="py-4 shadow-md bg-indigo-600 text-white dark:bg-indigo-700 transition-colors">
-      <div class="container mx-auto flex justify-between items-center px-6">
+      <div class="container mx-auto flex justify-between items-center px-4 md:px-6">
         <h1 class="text-2xl font-bold">{{ $t('menu.title') }}</h1>
+
+        <!-- Burger button (mobile) -->
+        <button
+            @click="toggleMobileMenu"
+            class="md:hidden p-2 rounded-lg hover:bg-indigo-500 transition"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
 
         <nav class="space-x-6 hidden md:flex items-center">
           <RouterLink to="/">{{ $t('menu.home') }}</RouterLink>
@@ -39,6 +50,34 @@
       </div>
     </header>
 
+    <!-- Mobile menu -->
+    <div
+        v-if="isMobileMenuOpen"
+        class="md:hidden bg-indigo-600 dark:bg-indigo-700 text-white px-6 py-4 space-y-4"
+    >
+      <RouterLink @click="isMobileMenuOpen = false" to="/" class="block">
+        {{ $t('menu.home') }}
+      </RouterLink>
+
+      <RouterLink @click="isMobileMenuOpen = false" to="/about" class="block">
+        {{ $t('menu.about') }}
+      </RouterLink>
+
+      <RouterLink @click="isMobileMenuOpen = false" to="/contacts" class="block">
+        {{ $t('menu.contacts') }}
+      </RouterLink>
+
+      <!-- Theme -->
+      <button
+          @click="toggleTheme"
+          class="flex items-center gap-2 mt-2"
+      >
+        <span>{{ isDark ? $t('menu.lightTheme') : $t('menu.darkTheme') }}</span>
+      </button>
+
+    </div>
+
+
     <!-- Main -->
     <main class="flex-1 container mx-auto p-6 text-gray-900 dark:text-gray-100 transition-colors">
       <RouterView />
@@ -59,6 +98,11 @@ import { useI18n } from 'vue-i18n'
 const { locale } = useI18n()
 const language = ref(locale.value)
 const isDark = ref(false)
+const isMobileMenuOpen = ref(false)
+
+const toggleMobileMenu = () => {
+  isMobileMenuOpen.value = !isMobileMenuOpen.value
+}
 
 const setThemeClass = (dark) => {
   document.documentElement.classList.toggle('dark', dark)
