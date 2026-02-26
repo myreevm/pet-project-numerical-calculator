@@ -62,9 +62,9 @@
                         focus:outline-none focus:ring-2 focus:ring-blue-500
                         dark:bg-gray-800 dark:text-white dark:border-gray-600"
               >
-                <option value="left-derivative">{{ $t('derivative.leftDerivative') }}</option>
-                <option value="central-derivative">{{ $t('derivative.centralDerivative') }}</option>
-                <option value="right-derivative">{{ $t('derivative.rightDerivative') }}</option>
+                <option value="left">{{ $t('derivative.leftDerivative') }}</option>
+                <option value="central">{{ $t('derivative.centralDerivative') }}</option>
+                <option value="right">{{ $t('derivative.rightDerivative') }}</option>
               </select>
 
             </div>
@@ -149,7 +149,7 @@ const x = ref(1.0);
 const params = ref({
   x: 1.0,
   h: 0.01,
-  method: "left-derivative",
+  method: "left",
   f_expr: "sin(pi*x*x)",
 });
 

@@ -8,44 +8,15 @@ from io import BytesIO
 from enum import Enum
 import matplotlib.pyplot as plt
 
-from ..utils import solve_nonlinear_equation
+#from app.models.ode1_problem import ProblemMethod
+from app.models.nonlinear_equation_problem import NonlinearEquationProblem
+from app.utils.nonlinear import NonlinearEquationSolver
 
 router = APIRouter(prefix="/api/nonlinear", tags=["nonlinear"])
 
 #class MethodType(str, Enum):
 #    euler = 'euler_method'
 #    symmetric_euler = 'symmetric_euler_method'
-
-class SolveRequest(BaseModel):
-    eps: float
-    init_cond: float
-    #method: MethodType
-    f_expr: Optional[str] = None
-    f_values: Optional[list] = None
-
-def _parse_f(f_expr=None, f_values=None):
-    if f_expr is not None:
-        allowed = {
-            "np": np,
-            "sin": np.sin, "cos": np.cos, "tan": np.tan,
-            "exp": np.exp, "sqrt": np.sqrt, "log": np.log,
-            "pi": np.pi, "e": np.e
-        }
-        def f_callable(x):
-            try:
-                # Поддержка как скаляров, так и массивов
-                val = eval(f_expr, {"__builtins__": {}}, {**allowed, "x": x})
-                return val
-            except Exception as e:
-                raise ValueError(f"Ошибка в выражении: {e}")
-        return f_callable
-    
-    if f_values is not None:
-        # Если передан массив значений, интерполируем
-        arr = np.asarray(f_values, dtype=float)
-        return lambda x: np.interp(x, np.linspace(0, 1, len(arr)), arr)
-    
-    raise ValueError("Нужно передать либо f_expr, либо f_values")
 
 def _to_python_type(val):
     if isinstance(val, np.ndarray):
@@ -68,14 +39,10 @@ def _plot_to_base64(fig):
     return "data:image/png;base64," + b64
 
 @router.post("/solve")
-def solve(req: SolveRequest):
+def solve(problem: NonlinearEquationProblem):
+    problemSolver = NonlinearEquationSolver(problem)
     try:
-        f_callable = _parse_f(req.f_expr, req.f_values)
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
-    
-    try:
-        result, iter, end_time = solve_nonlinear_equation(req.eps, req.init_cond, f_callable)
+        result, iter, end_time = problemSolver.solve_nonlinear_equation()
         #print(f"Raw result: {result}, type: {type(result)}")
         
         converted = _to_python_type(result)

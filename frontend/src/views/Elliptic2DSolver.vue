@@ -134,7 +134,7 @@
                 {{ $t('elliptic2D.coefficient') }}
               </label>
               <input
-                  v-model.number="params.k"
+                  v-model.number="params.a"
                   type="number"
                   step="1.0"
                   class="w-full px-4 py-3 rounded-2xl transition-all duration-300
@@ -297,11 +297,11 @@ const params = ref({
   Lx: 1.0,
   Ly: 1.0,
   M: 50,
-  k: 1.0,
-  left_bc: 0.0,
-  right_bc: 0.0,
-  bottom_bc: 0.0,
-  top_bc: 0.0,
+  a: 1.0,
+  left_bc: "0.0",
+  right_bc: "0.0",
+  bottom_bc: "0.0",
+  top_bc: "0.0",
   f_expr: "sin(pi*x)",
 });
 

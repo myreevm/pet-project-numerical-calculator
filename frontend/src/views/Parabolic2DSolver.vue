@@ -139,7 +139,7 @@
                 {{ $t('parabolic2d.numberOfTimePartitions') }}
               </label>
               <input
-                  v-model.number="params.M"
+                  v-model.number="params.N"
                   type="number"
                   step="1"
                   class="w-full px-4 py-3 rounded-2xl transition-all duration-300
@@ -155,7 +155,7 @@
                 {{ $t('parabolic2d.numberOfDomainPartitions_x') }}
               </label>
               <input
-                  v-model.number="params.Nx"
+                  v-model.number="params.Mx"
                   type="number"
                   step="1"
                   class="w-full px-4 py-3 rounded-2xl transition-all duration-300
@@ -170,7 +170,7 @@
                 {{ $t('parabolic2d.numberOfDomainPartitions_y') }}
               </label>
               <input
-                  v-model.number="params.Ny"
+                  v-model.number="params.My"
                   type="number"
                   step="1"
                   class="w-full px-4 py-3 rounded-2xl transition-all duration-300
@@ -183,7 +183,7 @@
             <!-- a parameter -->
             <div class="space-y-2">
               <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                {{ $t('parabolic2d.coefficient') }}
+                {{ coeffLabel }}
               </label>
               <input
                   v-model.number="params.a"
@@ -196,7 +196,30 @@
               />
             </div>
 
-            <!--  -->
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+                {{ $t('parabolic2d.typeOfCoefficient') }}
+              </label>
+
+              <label class="flex items-center gap-2">
+                <input
+                    type="radio"
+                    value="constant"
+                    v-model="params.coeffType"
+                />
+                {{ $t('parabolic2d.constantCoefficient') }}
+              </label>
+
+              <label class="flex items-center gap-2">
+                <input
+                    type="radio"
+                    value="variable"
+                    v-model="params.coeffType"
+                />
+                {{ $t('parabolic2d.variableCoefficient') }}
+              </label>
+            </div>
+
             <div class="space-y-2">
               <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 {{ $t('parabolic2d.initialCondition') }}
@@ -210,7 +233,7 @@
                         focus:outline-none focus:ring-2 focus:ring-blue-500
                         dark:bg-gray-800 dark:text-white dark:border-gray-600"
               />
-            </div>
+            </div><br>
 
             <!-- left_bc -->
             <div class="space-y-2">
@@ -220,16 +243,34 @@
               <input
                   v-model="params.left_bc"
                   type="text"
-                  placeholder="cos(x)"
+                  placeholder="bcPlaceholder(params.leftBcType)"
                   class="w-full px-4 py-3 rounded-2xl transition-all duration-300
                         bg-white text-gray-900 border border-gray-300
                         focus:outline-none focus:ring-2 focus:ring-blue-500
                         dark:bg-gray-800 dark:text-white dark:border-gray-600"
               />
             </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+                {{ $t('parabolic2d.typeOfBoundaryCondition') }}
+              </label>
+
+              <label class="flex items-center gap-2">
+                <input type="radio" value="dirichlet" v-model="params.leftBcType" />
+                {{ $t('parabolic2d.dirichlet') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" value="neumann" v-model="params.leftBcType" />
+                {{ $t('parabolic2d.neumann') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" value="robin" v-model="params.leftBcType" />
+                {{ $t('parabolic2d.robin') }}
+              </label>
+            </div>
 
             <!-- right_bc -->
-            <div class="space-y-2 md:col-span-2">
+            <div class="space-y-2">
               <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 {{ $t('parabolic2d.rightBoundaryCondition') }}
               </label>
@@ -243,7 +284,25 @@
                         dark:bg-gray-800 dark:text-white dark:border-gray-600"
               />
             </div>
-            <div class="space-y-2 md:col-span-2">
+            <div class="space-y-2">
+              <label class="flex items-center gap-2">
+                {{ $t('parabolic2d.typeOfBoundaryCondition') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="choice2" value="">
+                {{ $t('parabolic2d.dirichlet') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="choice2" value="">
+                {{ $t('parabolic2d.neumann') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="choice2" value="">
+                {{ $t('parabolic2d.robin') }}
+              </label>
+            </div>
+
+            <div class="space-y-2">
               <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 {{ $t('parabolic2d.bottomBoundaryCondition') }}
               </label>
@@ -257,7 +316,25 @@
                         dark:bg-gray-800 dark:text-white dark:border-gray-600"
               />
             </div>
-            <div class="space-y-2 md:col-span-2">
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+                {{ $t('parabolic2d.typeOfBoundaryCondition') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="choice3" value="">
+                {{ $t('parabolic2d.dirichlet') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="choice3" value="">
+                {{ $t('parabolic2d.neumann') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="choice3" value="">
+                {{ $t('parabolic2d.robin') }}
+              </label>
+            </div>
+
+            <div class="space-y-2">
               <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 {{ $t('parabolic2d.topBoundaryCondition') }}
               </label>
@@ -271,6 +348,24 @@
                         dark:bg-gray-800 dark:text-white dark:border-gray-600"
               />
             </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+                {{ $t('parabolic2d.typeOfBoundaryCondition') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="choice4" value="">
+                {{ $t('parabolic2d.dirichlet') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="choice4" value="">
+                {{ $t('parabolic2d.neumann') }}
+              </label>
+              <label class="flex items-center gap-2">
+                <input type="radio" name="choice4" value="">
+                {{ $t('parabolic2d.robin') }}
+              </label>
+            </div>
+
           </div>
 
           <!-- f_expr -->
@@ -394,18 +489,23 @@ const language = ref(locale.value)
 const isDark = ref(false);
 
 const params = ref({
-  T: 10.0,
-  Lx: 1.0,
-  Ly: 1.0,
-  M: 10,
-  Nx: 20,
-  Ny: 20,
+  T: 1.0,
+  Lx: 10.0,
+  Ly: 10.0,
+  N: 100,
+  Mx: 20,
+  My: 20,
   a: 1.0,
+  coeffType: 'constant',
   init_cond: "sin(x)",
-  left_bc: 3.0,
-  right_bc: 0.0,
-  bottom_bc: 3.0,
-  top_bc: 0.0,
+  left_bc: "3.0",
+  right_bc: "5.0",
+  bottom_bc: "0.0",
+  top_bc: "0.0",
+  leftBcType: 'dirichlet',
+  rightBcType: 'dirichlet',
+  bottomBcType: 'dirichlet',
+  topBcType: 'dirichlet',
   f_expr: "sin(pi*x)",
   method: "explicit",
 });
@@ -434,6 +534,7 @@ watch(language, (lang) => {
   localStorage.setItem('lang', lang)
 })
 
+
 // Format array for display
 const formatArray = (arr) => {
   if (!arr) return "[]";
@@ -457,6 +558,25 @@ async function solve() {
     loading.value = false;
   }
 }
+
+const bcPlaceholder = (type) => {
+  switch (type) {
+    case 'dirichlet':
+      return 'u = f(x,t)';
+    case 'neumann':
+      return '∂u/∂n = f(x,t)';
+    case 'robin':
+      return 'αu + β∂u/∂n = f(x,t)';
+    default:
+      return '';
+  }
+};
+
+const coeffLabel = computed(() => {
+  return params.value.coeffType === 'constant'
+      ? 'Коэффициент (постоянный)'
+      : 'Коэффициент (переменный)';
+});
 
 onMounted(() => {
   if (window.MathJax) window.MathJax.typesetPromise()

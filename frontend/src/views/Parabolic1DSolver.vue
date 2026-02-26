@@ -240,9 +240,9 @@
                         focus:outline-none focus:ring-2 focus:ring-blue-500
                         dark:bg-gray-800 dark:text-white dark:border-gray-600"
             >
-              <option value="solve-parabolic-equation-explicit">{{ $t('parabolic1d.explicitScheme') }}</option>
-              <option value="solve-parabolic-equation-implicit">{{ $t('parabolic1d.implicitScheme') }}</option>
-
+              <option value="explicit">{{ $t('parabolic1d.explicitScheme') }}</option>
+              <option value="implicit">{{ $t('parabolic1d.implicitScheme') }}</option>
+              <option value="crank_nicolson">{{ $t('parabolic1d.crankNicolsonScheme') }}</option>
             </select>
 
           </div>
@@ -332,7 +332,7 @@ const params = ref({
   left_bc: "1/e**t",
   right_bc: "4",
   f_expr: "sin(pi*x)",
-  method: "solve-parabolic-equation-implicit",
+  method: "implicit",
 });
 
 const result = ref(null);

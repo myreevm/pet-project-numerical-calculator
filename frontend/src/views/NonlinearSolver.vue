@@ -43,7 +43,7 @@
                 {{ $t('nonlinearEquation.initialApproximation') }}
               </label>
               <input
-                  v-model.number="params.init_cond"
+                  v-model.number="params.x0"
                   type="number"
                   step="1.0"
                   class="w-full px-4 py-3 rounded-2xl transition-all duration-300
@@ -145,7 +145,7 @@ const isDark = ref(false)
 
 const params = ref({
   eps: 0.01,
-  init_cond: 1,
+  x0: 1,
   f_expr: "cos(pi*x)/sin(x)",
 });
 

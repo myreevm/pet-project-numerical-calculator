@@ -159,7 +159,7 @@
                 {{ $t('inverseElliptic1D.noiseLevel') }}
               </label>
               <input
-                  v-model.number="params.noise"
+                  v-model.number="params.delta"
                   type="number"
                   step="any"
                   min="0"
@@ -323,7 +323,7 @@ const params = ref({
   L: 1.0,
   M: 50,
   a: 1.0,
-  noise: 0.01,
+  delta: 0.01,
   left_bc: 0.0,
   right_bc: 0.0,
   f_expr: "sin(pi * x)",

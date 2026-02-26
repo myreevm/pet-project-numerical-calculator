@@ -169,8 +169,8 @@
                         focus:outline-none focus:ring-2 focus:ring-blue-500
                         dark:bg-gray-800 dark:text-white dark:border-gray-600"
             >
-              <option value="euler_method">{{ $t('odeFirstOrder.eulerMethod') }}</option>
-              <option value="symmetric_euler_method">{{ $t('odeFirstOrder.symmetricEulerMethod') }}</option>
+              <option value="euler">{{ $t('odeFirstOrder.eulerMethod') }}</option>
+              <option value="symmetric_euler">{{ $t('odeFirstOrder.symmetricEulerMethod') }}</option>
             </select>
 
           </div>
@@ -248,7 +248,7 @@ const params = ref({
   a: 1.0,
   init_cond: 0.0,
   f_expr: "sin(pi*x)",
-  method: "euler_method"
+  method: "euler"
 });
 
 const result = ref(null);

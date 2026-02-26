@@ -96,11 +96,11 @@
                         focus:outline-none focus:ring-2 focus:ring-blue-500
                         dark:bg-gray-800 dark:text-white dark:border-gray-600"
               >
-                <option value="left-rectangle-method">{{ $t('definiteIntegral.leftRectangleMethod') }}</option>
-                <option value="middle-rectangle-method">{{ $t('definiteIntegral.middleRectangleMethod') }}</option>
-                <option value="right-rectangle-method">{{ $t('definiteIntegral.rightRectangleMethod') }}</option>
-                <option value="trapezoid-method">{{ $t('definiteIntegral.trapezoidMethod') }}</option>
-                <option value="simpson-method">{{ $t('definiteIntegral.simpsonMethod') }}</option>
+                <option value="left">{{ $t('definiteIntegral.leftRectangleMethod') }}</option>
+                <option value="middle">{{ $t('definiteIntegral.middleRectangleMethod') }}</option>
+                <option value="right">{{ $t('definiteIntegral.rightRectangleMethod') }}</option>
+                <option value="trapezoid">{{ $t('definiteIntegral.trapezoidMethod') }}</option>
+                <option value="simpson">{{ $t('definiteIntegral.simpsonMethod') }}</option>
               </select>
 
             </div>
@@ -180,7 +180,7 @@ const params = ref({
   a: 1.0,
   b: 5.0,
   n: 100,
-  method: "left-rectangle-method",
+  method: "left",
   f_expr: "sin(pi*x*x)",
 });
 

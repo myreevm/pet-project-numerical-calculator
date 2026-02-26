@@ -203,7 +203,7 @@
                 {{ $t('inverseParabolic1D.noiseLevel') }}
               </label>
               <input
-                  v-model.number="params.noise"
+                  v-model.number="params.delta"
                   type="number"
                   step="0.01"
                   class="w-full px-4 py-3 rounded-2xl transition-all duration-300
@@ -365,10 +365,10 @@ const params = ref({
   M: 50,
   N: 100,
   a: 1.0,
-  noise: 0.01,
+  delta: 0.01,
   init_cond: "sin(x)",
-  left_bc: 3.0,
-  right_bc: 0.0,
+  left_bc: "3.0",
+  right_bc: "0.0",
   f_expr: "sin(pi*x)",
   max_iter: 100,
 });

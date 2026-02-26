@@ -6,7 +6,7 @@ from .routers import integral_router
 from .routers import parabolic1d_router
 from .routers import parabolic2d_router
 from .routers import frac_parabolic1d_router
-from .routers import inverse_parabolic1d_router
+from .routers import parabolic1d_inverse_router
 from .routers import hyperbolic1d_router
 from .routers import elliptic1d_router
 from .routers import elliptic2d_router
@@ -24,6 +24,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "https://numcalc.mooo.com",
+        "https://qsnszpf0-5173.euw.devtunnels.ms"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -36,7 +37,7 @@ app.include_router(integral_router)
 app.include_router(parabolic1d_router)
 app.include_router(parabolic2d_router)
 app.include_router(frac_parabolic1d_router)
-app.include_router(inverse_parabolic1d_router)
+app.include_router(parabolic1d_inverse_router)
 app.include_router(hyperbolic1d_router)
 app.include_router(elliptic1d_router)
 app.include_router(elliptic2d_router)
